@@ -1,0 +1,92 @@
+:root {
+  --bg-dark: #171821; /* Dark background */
+  --display-blue: #2d367a; /* Screen blue */
+  --btn-num: #2e3557; /* Number button color */
+  --btn-op: #f9a825; /* Orange operator color */
+  --btn-equal: #b0b5c1; /* Light gray equal button */
+  --text-white: #ffffff;
+}
+
+body {
+  background-color: #e0e0e0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+.calculator {
+  background-color: var(--bg-dark);
+  width: 380px;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Screen/Display area */
+.display {
+  background-color: var(--display-blue);
+  width: 100%;
+  height: 110px;
+  border-radius: 30px;
+  margin-bottom: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 25px;
+  color: white;
+  font-size: 2.5rem;
+  box-sizing: border-box; /* Prevents padding from increasing width */
+}
+
+/* The Grid Layout */
+.buttons {
+  display: grid;
+  /* 5 equal columns to match the 3 numbers + 2 operators layout */
+  grid-template-columns: repeat(5, 1fr);
+  gap: 15px;
+}
+
+.btn {
+  border: none;
+  height: 65px;
+  width: 65px;
+  border-radius: 50%; /* Perfect circles */
+  font-size: 1.5rem;
+  color: white;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: filter 0.2s;
+}
+
+.btn:hover {
+  filter: brightness(1.2);
+}
+
+/* Specific Colors */
+.num,
+.backspace {
+  background-color: var(--btn-num);
+}
+.op {
+  background-color: var(--btn-op);
+}
+
+/* The Equal Button Fix */
+.equal {
+  background-color: var(--btn-equal);
+  color: #171821;
+  width: 100%; /* Spans its grid area */
+  border-radius: 40px; /* Pills shape */
+  grid-column: span 2; /* This makes it take up the last two columns */
+}
+
+/* Icon styling for the backspace button */
+.backspace svg,
+.backspace i {
+  width: 24px;
+  fill: white;
+}
